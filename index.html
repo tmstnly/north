@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<title>Which way is north?</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="description" content="A packing list for people who should not be in charge of a boat.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf5,#0b2733);--ink:light-dark(#12303d,#eaf4f2);--soft:light-dark(#4a636d,#a9c3c9);--sea:light-dark(#8fd0e3,#0f4a60);--deep:light-dark(#6fbdd6,#0b3b4e);--land:light-dark(#f6dd8e,#6b5a24);--line:light-dark(#d5dcd6,#25485a);--pink:light-dark(#c2126f,#ff7dbb);--onpink:light-dark(#fff,#2b0418);--box:light-dark(#fff,#123644)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:24px}p{margin:0}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
+header{position:relative;background:var(--sea);overflow:hidden}
+header>svg{position:absolute;inset:0;width:100%;height:100%}
+header .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:24px}
+header p{margin-top:12px;max-width:30em;font-weight:600}
+#compass{background:none;border:0;padding:0;border-radius:50%;cursor:pointer;color:inherit;width:clamp(190px,30vw,290px);display:block}
+#compass svg{display:block;width:100%}
+#needle{transition:transform 1.6s cubic-bezier(.2,1.7,.4,1);transform-origin:150px 150px}
+#verdict{text-align:center;font-weight:700;margin:6px auto 0;max-width:290px;min-height:3em}
+#bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:2px solid var(--ink)}
+#bar .in{display:flex;flex-wrap:wrap;gap:10px;padding-block:10px;align-items:center}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--soft);border-radius:8px;background:var(--box)}
+.b{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:8px;background:none;font-weight:700;cursor:pointer}
+.go{background:var(--pink);border-color:var(--pink);color:var(--onpink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+#q{flex:1 1 150px;width:auto}#show{width:auto}
+#prog{padding-block:18px 0;display:grid;gap:8px}
+#prog div{height:14px;border-radius:7px;background:var(--line);overflow:hidden}#prog i{display:block;height:100%;width:0;background:var(--pink);transition:width .4s}
+section{padding-block:28px 4px}
+.h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.h span{font-weight:700;color:var(--soft)}.h p{flex-basis:100%;color:var(--soft)}
+ul{list-style:none;margin:10px 0 0;padding:0}
+.it{display:grid;grid-template-columns:44px minmax(0,1.15fr) minmax(0,1fr) auto;gap:4px 12px;border-top:1px solid var(--line);padding-block:8px}
+.it>label{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.it input[type=checkbox]{width:26px;height:26px;min-height:0;padding:0;margin:0;accent-color:var(--pink)}
+.t{padding-block:9px;overflow-wrap:anywhere}.t b{display:block}.t span{color:var(--soft);font-size:15px}
+.done .t b{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:2px;color:var(--soft)}
+a{color:var(--pink)}
+.c form{display:flex;gap:6px}.c form .b{padding-inline:12px;flex:none}.e{align-self:start}
+.m{display:flex;gap:6px;align-items:start;background:var(--box);border:1px solid var(--line);border-radius:8px;padding:6px 0 6px 10px;margin-bottom:6px;font-size:15px;overflow-wrap:anywhere}
+.m p{flex:1}.x{flex:none;border:0;background:none;width:44px;height:44px;margin-block:-8px;cursor:pointer;font-size:20px;color:var(--soft)}
+.op{display:none}.add{margin:8px 0 0 56px}
+#msg{padding-block:36px;font-size:18px;font-weight:600}
+footer{margin-top:48px;background:var(--sea);padding-block:28px;font-weight:600}
+dialog{border:2px solid var(--ink);border-radius:14px;background:var(--bg);color:var(--ink);width:min(480px,calc(100vw - 32px));padding:22px}
+dialog::backdrop{background:#04161ecc}
+dialog label{display:block;font-weight:700;margin-top:14px}dialog label>*{margin-top:4px;font-weight:400}
+.r{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#del{margin-left:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 16px;display:flex;gap:12px;align-items:center;font-weight:600;z-index:5;width:max-content;max-width:calc(100vw - 32px)}
+#toast .b{border-color:var(--bg)}
+.ro .c form,.ro .op,.ro .x,.ro .e,.ro .add,.ro #new{display:none!important}
+@media(max-width:680px){
+header .in{grid-template-columns:minmax(0,1fr)}.cw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}#compass{width:180px}#verdict{text-align:left;margin:0}
+header .rt,#new span{display:none}#q{flex-basis:100px}.e{grid-area:1/3;border:0;padding-inline:6px;color:var(--pink)}.t{padding-bottom:0}.it{grid-template-columns:44px minmax(0,1fr) auto}.c{grid-column:2/-1}.c form{display:none}.c.open form{display:flex}
+.op{display:inline-block;border:0;background:none;color:var(--pink);font-weight:700;padding:0;min-height:44px;cursor:pointer}.c.open .op{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#net{background:var(--pink);color:var(--onpink);font-weight:600;padding-block:10px}
+</style></head><body>
+<header>
+<svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0H760C700 60 790 110 700 170S640 260 690 310S600 370 610 400H0Z" fill="var(--deep)"/>
+<path d="M0 0H700C640 60 730 110 640 170S580 260 630 310S540 370 550 400H0Z" fill="var(--land)" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<path class="rt" d="M620 400C720 330 690 280 760 270S850 340 800 350S700 230 790 190S930 200 880 130S740 90 800 0" fill="none" stroke="var(--pink)" stroke-width="3" stroke-dasharray="10 8" vector-effect="non-scaling-stroke"/></svg>
+<div class="in"><div><h1>Which way is north?</h1>
+<p id="trip">Three mates, one boat, questionable navigation.</p>
+<p>Navigation tip: keep Australia on the left. If it’s on the right, you’re going home. If you can’t see it, wake someone.</p>
+<p id="days"></p></div>
+<div class="cw"><button id="compass" aria-label="Consult the compass" aria-describedby="verdict">
+<svg viewBox="0 0 300 300" aria-hidden="true" font-family="Figtree,sans-serif" font-weight="700" font-size="17" text-anchor="middle" fill="var(--ink)">
+<circle cx="154" cy="156" r="138" fill="var(--ink)" opacity=".25"/><circle cx="150" cy="150" r="140" fill="var(--bg)" stroke="var(--ink)" stroke-width="7"/>
+<circle cx="150" cy="150" r="126" fill="none" stroke="var(--ink)" stroke-width="10" stroke-dasharray="2 9.0"/>
+<path d="M150 72L164 136L228 150L164 164L150 228L136 164L72 150L136 136Z" fill="var(--sea)" stroke="var(--ink)" stroke-width="2"/>
+<text x="150" y="57">North?</text><text x="150" y="256">Home</text>
+<text transform="translate(60 150) rotate(-90)">Australia</text><text transform="translate(240 150) rotate(90)">New Zealand</text>
+<g id="needle"><path d="M150 62L161 150H139Z" fill="var(--pink)"/><path d="M150 238L161 150H139Z" fill="var(--ink)"/></g><circle cx="150" cy="150" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/></svg></button>
+<p id="verdict" aria-live="polite">Tap the compass for a second opinion.</p></div></div></header>
+<div id="net" role="status" hidden><div class="in">No signal. Keep this page open and your changes will send when you’re back in range.</div></div>
+<div id="bar"><div class="in"><input id="q" type="search" placeholder="Search the hold" aria-label="Search items"><select id="show" aria-label="Which items to show"><option value="all">Everything</option><option value="todo">Still to pack</option><option value="done">Packed</option></select><button class="b go" id="new">Add<span> item</span></button></div></div>
+<main class="in"><div id="prog" hidden><strong id="rank"></strong><div><i id="fill"></i></div></div>
+<p id="msg" role="status">Hauling the list aboard…</p><div id="list"></div></main>
+<footer><div class="in">Not to be used for navigation. Honestly, neither should we.</div></footer>
+<dialog id="dlg" aria-labelledby="dt"><form id="df"><h2 id="dt">Add item</h2>
+<label>What is it?<input id="fn" required maxlength="200" autocomplete="off"></label>
+<label>Details, if it needs explaining<textarea id="fd" rows="3" maxlength="1000"></textarea></label>
+<label>Section<select id="fs"></select></label>
+<label id="nl" hidden>New section name<input id="fx" maxlength="60" autocomplete="off"></label>
+<div class="r"><button class="b go" id="save">Save</button><button class="b" type="button" id="cancel">Cancel</button><button class="b" type="button" id="del">Delete</button></div></form></dialog>
+<dialog id="who" aria-labelledby="wt"><form id="wf"><h2 id="wt">Who goes there?</h2><label>Your name, so the others know who to blame<input id="wn" required maxlength="30" autocomplete="given-name"></label><div class="r"><button class="b go">That’s me</button><button class="b" type="button" id="wc">Cancel</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button class="b" id="undo">Undo</button></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>{
+const $=i=>document.getElementById(i),SECT={
+'Food':'A full luxury menu. We may be lost, but we won’t be hungry.',
+'Drinks':'Water, water everywhere, and we’re still bringing 84 litres.',
+'Bathrooms':'The poop deck, in the modern sense.',
+'Cleaning':'Swab now, argue about whose turn it is later.',
+'Pack from home':'Things you’ll picture clearly, on your bed, as we leave the dock.',
+'Pharmacy and first aid':'The one section where we behave like adults.',
+'Boat supplies':'Bits with part numbers. Nod confidently at the counter.'};
+const YAY=['Aboard. Someone write that down.','Packed. The captain is pretending not to be impressed.','One less thing to forget at the dock.','Stowed. Nobody will ever find it again.','Tidy. Still no idea where north is.'];
+const SAY=[[97,'New Zealand. Allow a bit longer than planned.'],[180,'Home. The compass has seen the crew.'],[268,'Straight at Australia. Hard to miss, please do.'],[38,'North-ish. Closest we’ve been all day.'],[143,'Towards the snacks.'],[222,'Back for the thing we forgot.'],[317,'Inland. Bold, in a boat.'],[70,'Ask Dad.']];
+let items=[],notes=[],db,me='',ready=false,edit=null,turn=0,last=-1,tm,undoFn;
+const rows=new Map,secs=new Map;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const btn=(c,x,l,f)=>{const b=el('button',c,x);b.type='button';if(l)b.setAttribute('aria-label',l);b.onclick=f;return b};
+const rich=(e,s)=>{if(e._s===s)return;e._s=s;e.replaceChildren();for(const p of String(s||'').split(/(https:\/\/[^\s]+)/)){if(p.startsWith('https://')){let h;try{h=new URL(p).hostname.replace(/^www\./,'')}catch{e.append(p);continue}const a=el('a','',h);a.href=p;a.target='_blank';a.rel='noopener';e.append(a)}else e.append(p)}};
+const say=(t,u)=>{clearTimeout(tm);$('tt').textContent=t;undoFn=u;$('undo').hidden=!u;$('toast').hidden=false;tm=setTimeout(()=>$('toast').hidden=true,u?8000:3500)};
+$('undo').onclick=()=>{$('toast').hidden=true;undoFn?.()};
+/* Changes show straight away and Firebase sends them when there is signal, so nothing here waits for the server. */
+const save=(path,f)=>{f(db.child(path)).catch(e=>{console.warn(e);say('That didn’t save. Reload the page and try again.')});return true};
+const newId=()=>db.push().key;
+const askName=()=>new Promise(ok=>{const d=$('who');$('wn').value=me;d.showModal();$('wn').focus();$('wc').onclick=()=>d.close();$('wf').onsubmit=e=>{e.preventDefault();me=$('wn').value.trim();if(!me)return;try{localStorage.setItem('north_me',me)}catch{}d.close()};d.onclose=()=>ok(!!me)});
+const known=()=>{const k=Object.keys(SECT);for(const i of items)if(!k.includes(i.section))k.push(i.section);return k};
+
+function row(i){const li=el('li','it'),l=el('label'),c=el('input');c.type='checkbox';c.id='tick-'+i.id;l.append(c);
+ c.onchange=async()=>{const v=c.checked;if(await save('items/'+i.id,d=>d.update({done:v}))){if(v)say(YAY[turn++%YAY.length])}else c.checked=!v};
+ const t=el('div','t'),b=el('b'),s=el('span');t.append(b,s);
+ const w=el('div','c'),ms=el('div'),f=el('form'),n=el('input');n.id='note-'+i.id;n.placeholder='Add a comment';n.maxLength=1000;n.autocomplete='off';
+ const post=el('button','b','Post');f.append(n,post);
+ const op=btn('op','Comment','',()=>{w.classList.add('open');n.focus()});
+ f.onsubmit=async e=>{e.preventDefault();const text=n.value.trim();if(!text||(!me&&!await askName()))return;
+  save('comments/'+newId(),d=>d.set({item:i.id,text,by:me,at:Date.now()}));n.value='';w.classList.remove('open')};
+ w.append(ms,op,f);const e=btn('b e','Edit','',()=>open(items.find(x=>x.id===i.id)));li.append(l,t,w,e);
+ return{li,c,b,s,ms,n,e,op,notes:new Map}}
+
+function place(p,want){want.forEach((n,k)=>{if(p.children[k]!==n)p.insertBefore(n,p.children[k]||null)});while(p.children.length>want.length)p.lastChild.remove()}
+
+function draw(){if(!ready)return;
+ const q=$('q').value.trim().toLowerCase(),show=$('show').value,done=items.filter(i=>i.done).length,pc=items.length?done/items.length:0,want=[];
+ $('prog').hidden=!items.length;$('fill').style.width=pc*100+'%';
+ $('rank').textContent=`${done} of ${items.length} packed. Crew rank: ${pc===1?'Admirals, somehow':pc>=.75?'Dangerously competent':pc>=.5?'Able seamates':pc>=.25?'Ballast with opinions':'People standing on a jetty'}.`;
+ for(const name of known()){const all=items.filter(i=>i.section===name).sort((a,b)=>(a.n||0)-(b.n||0));
+  const vis=all.filter(i=>(show==='all'||!!i.done===(show==='done'))&&(!q||[i.name,i.detail,name,...notes.filter(c=>c.item===i.id).map(c=>c.text)].join(' ').toLowerCase().includes(q)));
+  if(!vis.length)continue;
+  let s=secs.get(name);if(!s){s={e:el('section'),n:el('span'),u:el('ul')};const h=el('div','h');h.append(el('h2','',name),s.n,el('p','',SECT[name]||'A section you lot invented. Good luck to it.'));s.e.append(h,s.u,btn('b add','Add to '+name.toLowerCase(),'',()=>open(null,name)));secs.set(name,s)}
+  s.n.textContent=`${all.filter(i=>i.done).length} of ${all.length}`;want.push(s.e);
+  place(s.u,vis.map(i=>{let r=rows.get(i.id);if(!r)rows.set(i.id,r=row(i));
+   r.li.classList.toggle('done',!!i.done);r.c.checked=!!i.done;r.c.setAttribute('aria-label','Packed: '+i.name);r.n.setAttribute('aria-label','Comment on '+i.name);r.e.setAttribute('aria-label','Edit '+i.name);r.op.setAttribute('aria-label','Comment on '+i.name);
+   rich(r.b,i.name);rich(r.s,i.detail);
+   const cs=notes.filter(c=>c.item===i.id).sort((a,b)=>a.at-b.at);
+   place(r.ms,cs.map(c=>{let m=r.notes.get(c.id);if(!m){m=el('div','m');const p=el('p');m.a=el('strong');m.t=el('span');p.append(m.a,m.t);m.append(p,btn('x','×','Delete comment',async()=>{const{id,...d}=c;if(await save('comments/'+id,x=>x.remove()))say('Comment overboard.',()=>save('comments/'+id,x=>x.set(d)))}));r.notes.set(c.id,m)}
+    m.a.textContent=(c.by||'Someone')+': ';rich(m.t,c.text);return m}));
+   return r.li}))}
+ place($('list'),want);
+ $('msg').hidden=want.length>0;if(!want.length)$('msg').textContent=!items.length?'The hold is empty. Add the first item before someone packs only beer.':q?'Nothing by that name aboard. Check the water behind us.':show==='todo'?'Everything’s packed. Suspicious. Check again.':'Nothing packed yet. Strong start.';
+}
+function open(i,sec){edit=i?i.id:null;$('dt').textContent=i?'Edit item':'Add item';$('del').hidden=!i;
+ const o=[...known(),'New section…'];$('fs').replaceChildren(...o.map((x,k)=>{const e=el('option','',x);e.value=k===o.length-1?'+':x;return e}));
+ $('fn').value=i?.name??'';$('fd').value=i?.detail??'';$('fs').value=i?.section??sec??'Food';$('fx').value='';sect();$('dlg').showModal();$('fn').focus()}
+const sect=()=>{$('nl').hidden=$('fs').value!=='+';$('fx').required=!$('nl').hidden};
+$('fs').onchange=sect;$('new').onclick=()=>open(null);$('cancel').onclick=()=>$('dlg').close();
+$('df').onsubmit=async e=>{e.preventDefault();const name=$('fn').value.trim(),detail=$('fd').value.trim(),section=($('fs').value==='+'?$('fx').value:$('fs').value).trim();
+ if(!name||!section||$('save').disabled)return;$('save').disabled=true;
+ const ok=edit?await save('items/'+edit,d=>d.update({name,detail,section})):await save('items/'+newId(),d=>d.set({name,detail,section,done:false,n:Date.now()}));
+ $('save').disabled=false;if(ok){$('dlg').close();say(edit?'Changed. History is written by the packers.':'Added. The waterline just moved a little.')}};
+$('del').onclick=async()=>{const{id,...d}=items.find(x=>x.id===edit)||{};if(!id)return $('dlg').close();if(await save('items/'+id,x=>x.remove())){$('dlg').close();say('Overboard: '+d.name,()=>save('items/'+id,x=>x.set(d)))}};
+$('q').oninput=$('show').onchange=draw;
+let ang=70;const spin=()=>{let k;do k=Math.floor(Math.random()*SAY.length);while(k===last);last=k;ang+=360+((SAY[k][0]-ang)%360+360)%360;$('needle').style.transform=`rotate(${ang}deg)`;$('verdict').textContent=SAY[k][1]};
+$('needle').style.transform='rotate(70deg)';$('compass').onclick=spin;
+const count=start=>{const[y,m,k]=start.split('-').map(Number),n=new Date,d=Math.round((new Date(y,m-1,k)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);$('days').textContent=d>1?`${d} days until we load up and pretend we know what we’re doing.`:d===1?'We load up tomorrow. Panic politely.':d===0?'It’s loading day. Lift with your mates’ knees.':''};
+
+/* The list is not in this file. It lives in Firebase under a long secret key, and the key is only in the link after the #. */
+let key=location.hash.slice(1);try{me=localStorage.getItem('north_me')||'';if(key)localStorage.setItem('north_key',key);else{key=localStorage.getItem('north_key')||'';if(key)history.replaceState(null,'','#'+key)}}catch{}
+addEventListener('hashchange',()=>location.reload());
+const stop=t=>{document.body.classList.add('ro');$('msg').textContent=t};
+if(!/^[a-z0-9]{16,40}$/.test(key))stop('This page needs the full crew link. Ask whoever sent it to you to send it again, all of it this time.');
+else if(!window.firebase)stop('Couldn’t load the list. Check your signal and reload the page.');
+else{
+ firebase.initializeApp({databaseURL:'https://backtrack-b9530-default-rtdb.asia-southeast1.firebasedatabase.app'});
+ db=firebase.database().ref('rooms/boat_'+key);$('new').disabled=true;
+ const slow=setTimeout(()=>{if(!ready)$('msg').textContent='Can’t reach the list yet. Still trying. Check your signal.'},10000);
+ const bad=e=>{console.warn(e);clearTimeout(slow);say('Lost contact with the list. Reload the page to reconnect.')};
+ const list=(s,f)=>Object.entries(s.val()||{}).map(([id,d])=>({...d,id})).filter(d=>d[f]);
+ db.child('items').on('value',s=>{clearTimeout(slow);items=list(s,'name');ready=true;$('new').disabled=false;draw()},bad);
+ db.child('comments').on('value',s=>{notes=list(s,'text');draw()},bad);
+ db.child('trip').on('value',s=>{const t=s.val();if(t?.line)$('trip').textContent=t.line;if(t?.start)count(t.start)},bad);
+ let seen=false,off;firebase.database().ref('.info/connected').on('value',s=>{clearTimeout(off);if(s.val()){seen=true;$('net').hidden=true}else if(seen)off=setTimeout(()=>$('net').hidden=false,2000)});
+}
+}</script></body></html>
